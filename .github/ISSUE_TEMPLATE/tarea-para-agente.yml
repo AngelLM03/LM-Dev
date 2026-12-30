@@ -1,0 +1,33 @@
+name: Tarea para agente
+description: Trabajo acotado que un agente puede planear. Crear el issue no autoriza a implementarlo.
+body:
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Qué problema existe y para quién.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Resultados que se puedan comprobar con una prueba.
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Dentro y fuera de alcance
+    validations:
+      required: true
+  - type: dropdown
+    id: riesgo
+    attributes:
+      label: Riesgo
+      options:
+        - Bajo
+        - Medio
+        - Alto
+    validations:
+      required: true
