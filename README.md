@@ -1,16 +1,28 @@
-# LM Dev · Desarrollo supervisado
+# LM Dev
 
-Objetivo del piloto: convertir una historia aprobada en un cambio pequeño, probado y revisable. La API de tareas es el producto de prueba. El flujo reutilizable es la plataforma que queremos validar.
+Proyecto de prueba donde trabajan los agentes de la Plataforma agéntica. Sirve para comprobar, con cambios pequeños y datos ficticios, que una historia aprobada termina en un PR probado y revisable.
 
-1. Leer HU-01.md y AGENTS.md. Registrar la aprobación explícita de Ángel en la conversación o issue.
-2. Trabajar en una rama aislada. Reunir pruebas y cambios para revisión.
-3. Pasar a GitHub privado solo con autorización. Migrar PLAN.md a Issues y Projects una vez. Mantener una fuente de seguimiento.
-4. Automatizar el paso de tarea autorizada a PR en borrador después de comprobar controles.
+La plataforma (orquestador, skills, controles y Sala de agentes) vive en otro repositorio, `plataforma-agentica`. Están separados para que un agente no pueda modificar las reglas que lo controlan.
 
-El primer ciclo se inicia manualmente desde el chat. No hay servicio en segundo plano. El tablero registra progreso y no concede permisos.
+## Cómo avanza una historia
 
-## Arquitectura prevista
+1. Ángel aprueba la historia.
+2. El agente presenta un plan y espera aprobación.
+3. El agente trabaja en una rama y abre un PR en borrador con su evidencia.
+4. Las pruebas y una revisión independiente validan el cambio.
+5. Ángel decide si se integra.
 
-El controlador valida el estado, la identidad y la versión del alcance. Un ejecutor temporal recibe la historia, las rutas autorizadas y las instrucciones del rol. El agente propone código. CI verifica el resultado y una persona decide la integración. Registrar por ejecución la tarea, revisión de entrada, commit de salida, pruebas, duración, costo y decisión.
+Si se rechaza, vuelve al plan o al código según corresponda. Si hay ambigüedad o faltan permisos, el agente se detiene y pregunta.
 
-Ante rechazo, volver a revisión del plan o del código según corresponda. Ante ambigüedad o falta de permisos, detener la ejecución. Si el cambio ya se integró, proponer una reversión por PR y repetir las pruebas.
+## Estado
+
+- HU-01 espera la aprobación de Ángel. Todavía no hay código.
+- El ciclo se inicia a mano. No hay automatización ni CI configurados.
+
+## Archivos
+
+- [`AGENTS.md`](AGENTS.md): reglas para cualquier agente.
+- [`HU-01.md`](HU-01.md): primera historia.
+- [`docs/historial/plan-inicial.md`](docs/historial/plan-inicial.md): plan anterior, solo como referencia.
+
+El seguimiento se lleva en la app [Plataforma agéntica](https://claude.ai/artifact/KMUVuAfm4kYGfKj1hp7LNp). Es la única fuente de avance.

@@ -1,4 +1,6 @@
-# Plan inicial
+# Plan inicial (cerrado)
+
+> Referencia histórica. Este plan dejó de usarse el 30 de diciembre de 2026. Los responsables marcados como Codex ya no aplican. El seguimiento vigente está enlazado en el README.
 
 - [x] 1. Inicio · Acordar el piloto (Ángel) — Proyecto personal nuevo y API de tareas .NET con datos ficticios. Elegido en el chat.
 - [x] 2. Inicio · Verificar el entorno (Codex) — Git 2.51, SDK .NET 10.0.103 y repositorio LM-Dev inicializado en main.
