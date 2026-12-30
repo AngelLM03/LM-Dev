@@ -7,17 +7,17 @@ La plataforma (orquestador, skills, controles y Sala de agentes) vive en otro re
 ## Cómo avanza una historia
 
 1. Ángel aprueba la historia.
-2. El agente presenta un plan y espera aprobación.
-3. El agente trabaja en una rama y abre un PR en borrador con su evidencia.
-4. Las pruebas y una revisión independiente validan el cambio.
-5. Ángel decide si se integra.
+2. El Planificador presenta un plan y espera aprobación en la Sala.
+3. El Programador lo construye en un contenedor aislado.
+4. Pruebas, Seguridad y Revisor validan el cambio por separado.
+5. Ángel decide. Si acepta, el cambio llega aquí como PR.
 
 Si se rechaza, vuelve al plan o al código según corresponda. Si hay ambigüedad o faltan permisos, el agente se detiene y pregunta.
 
 ## Estado
 
-- HU-01 espera la aprobación de Ángel. Todavía no hay código.
-- El ciclo se inicia a mano. No hay automatización ni CI configurados.
+- HU-01 está aprobada y será la primera que hagan los agentes. Todavía no hay código.
+- El PR se abre a mano y no hay CI configurada.
 
 ## Archivos
 
