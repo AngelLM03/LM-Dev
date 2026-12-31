@@ -16,8 +16,8 @@ Si se rechaza, vuelve al plan o al código según corresponda. Si hay ambigüeda
 
 ## Estado
 
-- HU-01 está aprobada y será la primera que hagan los agentes. Todavía no hay código.
-- El PR se abre a mano y no hay CI configurada.
+- HU-01 y HU-02 están integradas: crear, consultar y completar una tarea. Las hicieron los agentes.
+- La plataforma abre el PR al aprobar. GitHub compila, prueba y busca secretos y paquetes con fallas conocidas.
 
 ## Archivos
 
