@@ -28,9 +28,21 @@ app.MapPost("/tasks", (CreateTaskRequest request, TaskStore store) =>
 app.MapGet("/tasks/{id:guid}", (Guid id, TaskStore store) =>
     store.Find(id) is { } task ? Results.Ok(task) : Results.NotFound());
 
+app.MapPut("/tasks/{id:guid}/completed", (Guid id, CompleteTaskRequest request, TaskStore store) =>
+{
+    if (request.Completed is not { } completed)
+    {
+        return Results.BadRequest();
+    }
+
+    return store.SetCompleted(id, completed) is { } task ? Results.Ok(task) : Results.NotFound();
+});
+
 app.Run();
 
 public sealed record CreateTaskRequest(string? Title);
+
+public sealed record CompleteTaskRequest(bool? Completed);
 
 public sealed record TaskItem(Guid Id, string Title, bool Completed);
 
@@ -48,4 +60,16 @@ public sealed class TaskStore
     }
 
     public TaskItem? Find(Guid id) => _tasks.GetValueOrDefault(id);
+
+    public TaskItem? SetCompleted(Guid id, bool completed)
+    {
+        if (Find(id) is not { } task)
+        {
+            return null;
+        }
+
+        var updated = task with { Completed = completed };
+        _tasks[id] = updated;
+        return updated;
+    }
 }
